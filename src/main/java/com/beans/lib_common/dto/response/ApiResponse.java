@@ -3,6 +3,8 @@ package com.beans.lib_common.dto.response;
 import com.fasterxml.jackson.annotation.JsonInclude;
 import lombok.*;
 
+import java.time.Instant;
+
 @Getter
 @Setter
 @NoArgsConstructor
@@ -19,11 +21,14 @@ public class ApiResponse<T> {
     @JsonInclude(JsonInclude.Include.NON_NULL)
     private T data;
 
+    private Instant timestamp;
+
     public static <T> ApiResponse<T> success(String message, T data) {
         return ApiResponse.<T>builder()
                 .status("success")
                 .message(message)
                 .data(data)
+                .timestamp(Instant.now())
                 .build();
     }
 
@@ -33,6 +38,7 @@ public class ApiResponse<T> {
                 .status("fail")
                 .errorCode(errorCode)
                 .message(message)
+                .timestamp(Instant.now())
                 .build();
     }
 
@@ -42,6 +48,7 @@ public class ApiResponse<T> {
                 .errorCode(errorCode)
                 .message(message)
                 .data(data)
+                .timestamp(Instant.now())
                 .build();
     }
 }
